@@ -323,7 +323,7 @@
 
     <!-- EDIT: a few short lines about you. Add or remove <p> lines freely. -->
     <p>I'm currently studying Electrical Engineering at the University of New South Wales</p>
-    <p>Currently building a low-power neural sensing chain for brain implants that keeps decoding while the implant stimulates and its electrodes age.</p>
+    <p>Currently designing Referee, a test tool that works out why a brain implant's recording goes wrong after it stimulates: the electrode, the filter or the recorder itself.</p>
     <p>Open to work and other opportunities</p>
 
     <div class="divider">***</div>
@@ -336,30 +336,29 @@
     <h2>Projects</h2>
 
     <article class="project" id="neurochain">
-      <button class="thumb" data-open aria-label="Open NeuroChain (current)">
+      <button class="thumb" data-open aria-label="Open NeuroChain">
         <img src="images/neurochainimage.png" alt="">
       </button>
       <div class="info">
         <div class="title-row">
-          <h3>NeuroChain <span class="tag">(current)</span></h3>
+          <h3>NeuroChain</h3>
           <span class="icons">
             <a class="icon github" href="https://github.com/danielkim136/neurochain" aria-label="GitHub"></a>
             <!-- <a class="icon x" href="https://x.com/dvnyy" aria-label="X"></a> -->
           </span>
         </div>
         <p class="skills">Python · SystemVerilog · ngspice · Verilator · Yosys/nextpnr (ECP5)</p>
-        <p>A modelled implant sensing chain that decodes finger velocity within 5% of a conventional design at ~40× less power (0.48 µW/channel).</p>
+        <p>A modelled implant sensing chain that decodes finger velocity within 5% of a conventional design at 0.48 µW/channel, if the amplifier is quiet enough. The power saving ranges from ~40× down to ~1× as the amplifier gets worse.</p>
         <button class="more" data-open>Read more <span>→</span></button>
       </div>
       <!-- POP-UP CONTENT: everything inside the template block below shows in the pop-up -->
       <template>
         <ul>
-          <li>Modelled a full implant sensing chain (electrode → amplifier → ADC → features → decoder) under one power model; the best design uses <strong>0.48 µW/channel</strong> and decodes finger velocity within 5% of a 19.6 µW conventional chain (~40× less power). All results are simulated; nothing has run on hardware yet.</li>
+          <li>Modelled a full implant sensing chain (electrode → amplifier → ADC → features → decoder) under one power model; the best design uses <strong>0.48 µW/channel</strong> and decodes finger velocity within 5% of a 19.6 µW conventional chain (~40× less power with the assumed amplifier, ~1× with the worst one tested). All results are simulated; nothing has run on hardware yet.</li>
           <li>Swept amplifier current, ADC resolution, sample rate and feature type on public Neuralink, Nason and NoMAD recordings to map decode accuracy against µW, arriving at a 250 nA amplifier, 8-bit ADC at 2 kS/s and spiking-band power (amplifier = 93% of power).</li>
           <li>Modelled how stimulation artifacts spread and saturate the front end, and built a fixed-point template canceller that keeps 86% of samples (vs 60% for blanking) and holds decoding at R² 0.707 (vs 0.718 without stimulation).</li>
           <li>Simulated 39 weeks of electrode degradation; a running z-score stabiliser recovers decoding from R² 0.587 to 0.627 for 0.00034 µW/channel.</li>
           <li>Implemented the feature path in SystemVerilog, verified bit-exact against the Python reference over 348M samples (0 mismatches); synthesises for a Lattice ECP5 in 489 LUTs for 96 channels.</li>
-          <li>Next: an ADS1299-based recording board with a saline phantom and stimulator to test the model on real signals.</li>
         </ul>
       </template>
     </article>
