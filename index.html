@@ -323,7 +323,7 @@
 
     <!-- EDIT: a few short lines about you. Add or remove <p> lines freely. -->
     <p>I'm currently studying Electrical Engineering at the University of New South Wales</p>
-    <p>Currently designing Referee, a test tool that works out why a brain implant's recording goes wrong after it stimulates: the electrode, the filter or the recorder itself.</p>
+    <p>Neural recorders can lose the signal for hundreds of milliseconds after a stimulation pulse. I'm designing Referee, a test instrument that isolates the cause.</p>
     <p>Open to work and other opportunities</p>
 
     <div class="divider">***</div>
@@ -334,6 +334,33 @@
          paste it where you want it, and give it a new unique id.
          See README.md for the full guide. -->
     <h2>Projects</h2>
+
+    <article class="project" id="referee">
+      <button class="thumb" data-open aria-label="Open Referee (current)">
+        <img src="images/referee.png" alt="">
+      </button>
+      <div class="info">
+        <div class="title-row">
+          <h3>Referee <span class="tag">(current)</span></h3>
+          <span class="icons">
+            <a class="icon github" href="https://github.com/danielkim136/referee" aria-label="GitHub"></a>
+          </span>
+        </div>
+        <p class="skills">Low-noise analog design · Signal processing · Python</p>
+        <p>A bench instrument that separates electrode, filter and amplifier error in neural recordings after stimulation. Software tested in simulation, hardware in design.</p>
+        <button class="more" data-open>Read more <span>→</span></button>
+      </div>
+      <template>
+        <ul>
+          <li>After a stimulation pulse, a slow recovery can come from charge left on the electrode, the recorder's filter or an overloaded amplifier. Each needs a different fix, and the recorder's own trace cannot distinguish them.</li>
+          <li>Referee measures the same pin with an independent probe, predicts what a healthy recorder would have shown, and splits the remaining error between its causes in microvolts.</li>
+          <li>In simulation, the software recovered a planted 276 ms amplifier fault as <strong>277 ms</strong> (95% interval 275 to 280) and attributed under 5 ms of error to a healthy recorder.</li>
+          <li>It returns no verdict when the evidence is weak, such as a poor fit, a clipped input or too few pulses.</li>
+          <li>Probe design targets: 2 µV rms noise over 10 kHz, 10 pF added capacitance, 10 pA input current and a ±1.25 V range. Nothing has been built or measured yet.</li>
+          <li>Next: confirm the need with engineers, then build and characterise the probe.</li>
+        </ul>
+      </template>
+    </article>
 
     <article class="project" id="neurochain">
       <button class="thumb" data-open aria-label="Open NeuroChain">
