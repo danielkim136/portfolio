@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daniel Kim</title>
   <!-- EDIT: one sentence. This shows up in Google results and link previews. -->
-  <meta name="description" content="[one sentence about you]">
+  <meta name="description" content="Electrical engineering student at UNSW building low-noise electronics for neural and muscle signals.">
 
   <!-- Link previews (X, iMessage, LinkedIn). Once you have a domain,
        make og:image a full URL, e.g. https://yourdomain.com/me.jpg -->
   <meta property="og:title" content="Daniel Kim">
-  <meta property="og:description" content="[one sentence about you]">
-  <meta property="og:image" content="me.jpg">
+  <meta property="og:description" content="Electrical engineering student at UNSW building low-noise electronics for neural and muscle signals.">
+  <meta property="og:image" content="https://dvnyy.com/images/biosignal-recorder.png">
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -323,7 +323,7 @@
 
     <!-- EDIT: a few short lines about you. Add or remove <p> lines freely. -->
     <p>I'm currently studying Electrical Engineering at the University of New South Wales</p>
-    <p>Neural recorders can lose the signal for hundreds of milliseconds after a stimulation pulse. I'm designing Referee, a test instrument that isolates the cause.</p>
+    <p>Neural signals are often under 100 µV, small enough for the first amplifier to bury in its own noise. I'm designing a low-noise recorder for neural and muscle signals, starting with that amplifier.</p>
     <p>Open to work and other opportunities</p>
 
     <div class="divider">***</div>
@@ -335,29 +335,28 @@
          See README.md for the full guide. -->
     <h2>Projects</h2>
 
-    <article class="project" id="referee">
-      <button class="thumb" data-open aria-label="Open Referee (current)">
-        <img src="images/referee.png" alt="">
+    <article class="project" id="biosignal-recorder">
+      <button class="thumb" data-open aria-label="Open Biosignal Recorder (current)">
+        <img src="images/biosignal-recorder.png" alt="">
       </button>
       <div class="info">
         <div class="title-row">
-          <h3>Referee <span class="tag">(current)</span></h3>
+          <h3>Biosignal Recorder <span class="tag">(current)</span></h3>
           <span class="icons">
-            <a class="icon github" href="https://github.com/danielkim136/referee" aria-label="GitHub"></a>
+            <a class="icon github" href="https://github.com/danielkim136/biosignal-recorder" aria-label="GitHub"></a>
           </span>
         </div>
-        <p class="skills">Low-noise analog design · Signal processing · Python</p>
-        <p>A bench instrument that separates electrode, filter and amplifier error in neural recordings after stimulation. Software tested in simulation, hardware in design.</p>
+        <p class="skills">Low-noise analog design · PCB design · Test automation · Python</p>
+        <p>A low-noise amplifier and automated test bench for neural and muscle signals, leading to a four-channel wireless recorder. In design, nothing built yet.</p>
         <button class="more" data-open>Read more <span>→</span></button>
       </div>
       <template>
         <ul>
-          <li>After a stimulation pulse, a slow recovery can come from charge left on the electrode, the recorder's filter or an overloaded amplifier. Each needs a different fix, and the recorder's own trace cannot distinguish them.</li>
-          <li>Referee measures the same pin with an independent probe, predicts what a healthy recorder would have shown, and splits the remaining error between its causes in microvolts.</li>
-          <li>In simulation, the software recovered a planted 276 ms amplifier fault as <strong>277 ms</strong> (95% interval 275 to 280) and attributed under 5 ms of error to a healthy recorder.</li>
-          <li>It returns no verdict when the evidence is weak, such as a poor fit, a clipped input or too few pulses.</li>
-          <li>Probe design targets: 2 µV rms noise over 10 kHz, 10 pF added capacitance, 10 pA input current and a ±1.25 V range. Nothing has been built or measured yet.</li>
-          <li>Next: confirm the need with engineers, then build and characterise the probe.</li>
+          <li>Neural signals sit on a steady electrode voltage thousands of times larger. The first amplifier has to reject that voltage and add almost no noise, because nothing later in the chain can recover what it loses.</li>
+          <li><strong>Build 1</strong> is one battery-powered channel and a bench that tests it automatically. Targets include under 1 µV rms of noise from 300 Hz to 5 kHz and tolerance of a 300 mV electrode offset.</li>
+          <li>Every specification is predicted before it is measured. The build is finished when measured noise is within 20% of prediction for three source resistances, or a larger gap is explained.</li>
+          <li><strong>Build 2</strong> is a four-channel wireless recorder that places this amplifier beside a commercial Intan neural front end on the same signal.</li>
+          <li>Next: finish the amplifier design, publish the predictions and build the first board.</li>
         </ul>
       </template>
     </article>
@@ -386,6 +385,33 @@
           <li>Modelled how stimulation artifacts spread and saturate the front end, and built a fixed-point template canceller that keeps 86% of samples (vs 60% for blanking) and holds decoding at R² 0.707 (vs 0.718 without stimulation).</li>
           <li>Simulated 39 weeks of electrode degradation; a running z-score stabiliser recovers decoding from R² 0.587 to 0.627 for 0.00034 µW/channel.</li>
           <li>Implemented the feature path in SystemVerilog, verified bit-exact against the Python reference over 348M samples (0 mismatches); synthesises for a Lattice ECP5 in 489 LUTs for 96 channels.</li>
+        </ul>
+      </template>
+    </article>
+
+    <article class="project" id="referee">
+      <button class="thumb" data-open aria-label="Open Referee">
+        <img src="images/referee.png" alt="">
+      </button>
+      <div class="info">
+        <div class="title-row">
+          <h3>Referee <span class="tag">(paused)</span></h3>
+          <span class="icons">
+            <a class="icon github" href="https://github.com/danielkim136/referee" aria-label="GitHub"></a>
+          </span>
+        </div>
+        <p class="skills">Low-noise analog design · Signal processing · Python</p>
+        <p>A design for a bench instrument that measures how long a neural recorder is blind after stimulation, and why. The software works in simulation. No hardware was built.</p>
+        <button class="more" data-open>Read more <span>→</span></button>
+      </div>
+      <template>
+        <ul>
+          <li>After a stimulation pulse, a slow recovery can come from charge left on the electrode, the recorder's filter or an overloaded amplifier. Each needs a different fix.</li>
+          <li>Referee measures the same pin with an independent probe, predicts what a healthy recorder would have shown, and splits the remaining error between its causes in microvolts.</li>
+          <li>In simulation, the software recovered a planted 276 ms amplifier fault as <strong>277 ms</strong> (275 to 280 from pulse to pulse) and attributed under 5 ms of error to a healthy recorder.</li>
+          <li>It returns no verdict when the evidence is weak, such as a poor fit, a clipped input or too few pulses, and rejects recordings with missing samples.</li>
+          <li>Probe design targets: 2 µV rms noise over 10 kHz, 10 pF added capacitance, 10 pA input current and a ±1.25 V range. Nothing was built or measured.</li>
+          <li>Paused in January 2027, because the problem is narrow and no engineer had confirmed needing the tool.</li>
         </ul>
       </template>
     </article>
