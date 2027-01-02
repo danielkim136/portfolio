@@ -46,9 +46,9 @@ Anything written between `<!--` and `-->` is a note. It doesn't show on the site
 2. Refer to it as `images/your-file-name.jpg`. Filenames are case-sensitive, so `Drone.JPG` and `drone.jpg` are different files.
 
 **Tips**
-- Thumbnails are cropped to a 3:2 shape (for example 1200×800), and the large image at the top of a pop-up is cropped to 16:9. Any size works, because the image fills the box without stretching.
+- Project images show only at the top of the pop-up, cropped to 16:9. Any size works, because the image fills the box without stretching.
 - Keep files under about 500 KB so the site stays fast. [squoosh.app](https://squoosh.app) shrinks images for free.
-- `me.jpg` is only used as the preview image when someone shares your link. Replace it with a square photo of the same name.
+- The picture shown when someone shares your link is set by the `og:image` line at the top of `index.html`.
 
 ---
 
@@ -57,30 +57,34 @@ Anything written between `<!--` and `-->` is a note. It doesn't show on the site
 Each project is one `<article>` block. Here's an example with notes on every part:
 
 ```html
-<article class="project" id="drone">                <!-- id: short, lowercase, no spaces. Must be unique. -->
-  <button class="thumb" data-open aria-label="Open Drone">
-    <img src="images/drone.jpg" alt="">               <!-- thumbnail (also used as the pop-up's top image) -->
-  </button>
+<!-- id: short, lowercase, no spaces, unique. data-image: the pop-up's top image.
+     data-caption: optional line under that image. -->
+<article class="project" id="drone" data-image="images/drone.jpg" data-caption="First flight.">
+  <div class="title-row">
+    <h3><button data-open>Drone <span class="tag">(current)</span></button></h3>   <!-- the tag is optional -->
+  </div>
   <div class="info">
-    <div class="title-row">
-      <h3>Drone</h3>                                  <!-- project name -->
-      <span class="icons">                            <!-- icons: keep the ones you want, delete the rest -->
-        <a class="icon github"   href="https://github.com/danielkim136/drone" aria-label="GitHub"></a>
-        <a class="icon x"        href="https://x.com/dvnyy/status/123"   aria-label="X"></a>
-        <a class="icon linkedin" href="https://linkedin.com/..."         aria-label="LinkedIn"></a>
-        <a class="icon link"     href="https://anything.com"             aria-label="Website"></a>
-      </span>
-    </div>
-    <p class="skills">MATLAB · DSP</p>                <!-- skills line (small grey italic text). Delete it if you don't want one. -->
-    <p>One line about the project.</p>                <!-- short description -->
-    <button class="more" data-open>Read more <span>→</span></button>
+    <p>One plain sentence about the project.</p>
+    <button class="more" data-open aria-label="Read more about Drone">Read more <span>→</span></button>
+    <span class="icons">                            <!-- keep the icons you want, delete the rest -->
+      <a class="icon github"   href="https://github.com/danielkim136/drone" aria-label="Drone on GitHub"></a>
+      <a class="icon x"        href="https://x.com/dvnyy/status/123"   aria-label="Drone on X"></a>
+      <a class="icon linkedin" href="https://linkedin.com/..."         aria-label="Drone on LinkedIn"></a>
+      <a class="icon link"     href="https://anything.com"             aria-label="Drone website"></a>
+    </span>
   </div>
   <template>
     <!-- Everything in here appears in the pop-up. -->
+    <p class="skills">MATLAB · DSP</p>              <!-- optional grey skills line -->
     <p>Write as much as you like.</p>
   </template>
 </article>
 ```
+
+### Writing style
+- **Homepage:** one sentence saying what it is, under about 20 words. Leave numbers for the pop-up unless one is the point.
+- **Pop-up:** what I did and why, the result next to its comparison, what it doesn't show, and what's next.
+- Write short paragraphs in the first person, and explain a term the first time it appears.
 
 ### Add a project
 Copy a whole `<article> … </article>` block, paste it where you want it to appear, then change the `id`, image, name, icons, description and pop-up content.
@@ -182,12 +186,12 @@ Open Terminal and run:
 
 ```
 cd ~/Portfolio
-git add -A
+git add index.html images/new-photo.jpg
 git commit -m "describe what you changed"
 git push
 ```
 
-- `git add -A` stages every change: edited, new and deleted files.
+- `git add` stages the files you name. List each one you changed, so private files in this folder stay off the public site.
 - `git commit -m "…"` saves a snapshot with a short note. Use something like `"Add drone photo"` or `"Update NeuroChain bullets"`.
 - `git push` uploads it. dvnyy.com updates **1–2 minutes** later.
 

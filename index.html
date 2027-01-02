@@ -131,36 +131,16 @@
     /* ---------- project rows ---------- */
     .project {
       display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: 22px;
-      padding: 22px 0;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding: 20px 0;
       border-bottom: 1px solid var(--line);
     }
-    .thumb {
-      display: block;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      padding: 0;
-      border: 0;
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--line);
-      cursor: pointer;
-    }
-    .thumb img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .3s;
-    }
-    .thumb:hover img { transform: scale(1.04); }
 
     .title-row {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 10px;
-      margin-bottom: 4px;
     }
     h3 {
       font-size: 19px;
@@ -168,10 +148,21 @@
       color: var(--strong);
       margin: 0;
     }
-    .project p { margin: 0 0 8px; font-size: 15px; }
+    .project h3 { line-height: 1.35; }
+    .project .icons { margin-left: 12px; vertical-align: -2px; }
+    h3 button {
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    h3 button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .project p { margin: 0 0 4px; font-size: 15px; }
     h3 .tag { font-weight: 400; font-style: italic; color: var(--muted); }
-    .project p.skills, .modal-body .skills {
-      margin: -2px 0 6px;
+    .modal-body .skills {
       font-size: 12.5px;
       font-style: normal;
       letter-spacing: .02em;
@@ -267,7 +258,8 @@
       background: var(--line);
     }
     .modal-body { padding: 26px 32px 32px; }
-    .modal-body .title-row { margin-bottom: 4px; }
+    .modal-caption { margin: 10px 32px 0; font-size: 13px; color: var(--muted); }
+    .modal-body .title-row { margin-bottom: 4px; align-items: center; }
     .modal-body .skills { margin: 0 0 16px; }
     .modal-body h3 { font-size: 24px; letter-spacing: -.01em; }
     .modal-body h4 { color: var(--strong); font-size: 18px; font-weight: 600; margin: 24px 0 6px; }
@@ -296,7 +288,8 @@
     /* ---------- phones ---------- */
     @media (max-width: 540px) {
       main { padding-top: 48px; }
-      .project { grid-template-columns: 1fr; gap: 14px; }
+      .project { grid-template-columns: 1fr; gap: 6px; }
+      .modal-caption { margin: 10px 20px 0; }
       .modal-body { padding: 22px 20px 26px; }
     }
 
@@ -322,9 +315,9 @@
     </nav>
 
     <!-- EDIT: a few short lines about you. Add or remove <p> lines freely. -->
-    <p>I'm currently studying Electrical Engineering at the University of New South Wales</p>
-    <p>Neural signals are often under 100 µV, small enough for the first amplifier to bury in its own noise. I'm designing a low-noise recorder for neural and muscle signals, starting with that amplifier.</p>
-    <p>Open to work and other opportunities</p>
+    <p>I'm studying electrical engineering at UNSW Sydney. I'm interested in building hardware that connects people and machines.</p>
+    <p>I'm currently designing a low-noise recorder for neural and muscle signals, starting with the first amplifier.</p>
+    <p>I'm open to work and other opportunities.</p>
 
     <div class="divider">***</div>
 
@@ -335,165 +328,142 @@
          See README.md for the full guide. -->
     <h2>Projects</h2>
 
-    <article class="project" id="biosignal-recorder">
-      <button class="thumb" data-open aria-label="Open Biosignal Recorder (current)">
-        <img src="images/biosignal-recorder.png" alt="">
-      </button>
+    <article class="project" id="biosignal-recorder" data-image="images/biosignal-recorder.png" data-caption="Synthetic data: 100 µV spikes on a 300 mV electrode offset.">
+      <div class="title-row">
+        <h3><button data-open>Biosignal Recorder <span class="tag">(current)</span></button></h3>
+      </div>
       <div class="info">
-        <div class="title-row">
-          <h3>Biosignal Recorder <span class="tag">(current)</span></h3>
-          <span class="icons">
-            <a class="icon github" href="https://github.com/danielkim136/biosignal-recorder" aria-label="GitHub"></a>
-          </span>
-        </div>
+        <p>A low-noise amplifier and wireless recorder for neural and muscle signals, in design.</p>
+        <button class="more" data-open aria-label="Read more about Biosignal Recorder">Read more <span>→</span></button>
+        <span class="icons">
+          <a class="icon github" href="https://github.com/danielkim136/biosignal-recorder" aria-label="Biosignal Recorder on GitHub"></a>
+        </span>
+      </div>
+      <!-- Everything below shows only in the pop-up. -->
+      <template>
         <p class="skills">Low-noise analog design · PCB design · Test automation · Python</p>
-        <p>A low-noise amplifier and automated test bench for neural and muscle signals, leading to a four-channel wireless recorder. In design, nothing built yet.</p>
-        <button class="more" data-open>Read more <span>→</span></button>
-      </div>
-      <template>
-        <ul>
-          <li>Neural signals sit on a steady electrode voltage thousands of times larger. The first amplifier has to reject that voltage and add almost no noise, because nothing later in the chain can recover what it loses.</li>
-          <li><strong>Build 1</strong> is one battery-powered channel and a bench that tests it automatically. Targets include under 1 µV rms of noise from 300 Hz to 5 kHz and tolerance of a 300 mV electrode offset.</li>
-          <li>Every specification is predicted before it is measured. The build is finished when measured noise is within 20% of prediction for three source resistances, or a larger gap is explained.</li>
-          <li><strong>Build 2</strong> is a four-channel wireless recorder that places this amplifier beside a commercial Intan neural front end on the same signal.</li>
-          <li>Next: finish the amplifier design, publish the predictions and build the first board.</li>
-        </ul>
+        <p>I'm designing a recorder for neural and muscle signals, starting with the first amplifier. Neural signals are often under 100 µV and sit on an electrode voltage thousands of times larger, so this stage has to remove the offset while adding almost no noise.</p>
+        <h4>The amplifier</h4>
+        <p>The first build is one battery-powered channel with an automated test bench. I'm aiming for under 1 µV rms of noise from 300 Hz to 5 kHz while tolerating a 300 mV offset. I'll publish each prediction before measuring it, and the build is finished when measured noise is within 20% or I can explain the gap.</p>
+        <h4>The wireless recorder</h4>
+        <p>The second build has four channels and runs my amplifier beside a commercial Intan chip on the same signal, which gives a direct comparison.</p>
+        <h4>Where it stands</h4>
+        <p>Nothing has been built or measured yet. Next, I'm finishing the amplifier design and publishing its predicted noise.</p>
       </template>
     </article>
 
-    <article class="project" id="neurochain">
-      <button class="thumb" data-open aria-label="Open NeuroChain">
-        <img src="images/neurochainimage.png" alt="">
-      </button>
+    <article class="project" id="neurochain" data-image="images/neurochainimage.png" data-caption="The project’s results page.">
+      <div class="title-row">
+        <h3><button data-open>NeuroChain</button></h3>
+      </div>
       <div class="info">
-        <div class="title-row">
-          <h3>NeuroChain</h3>
-          <span class="icons">
-            <a class="icon github" href="https://github.com/danielkim136/neurochain" aria-label="GitHub"></a>
-            <!-- <a class="icon x" href="https://x.com/dvnyy" aria-label="X"></a> -->
-          </span>
-        </div>
+        <p>A simulation of how little power a brain implant needs to decode movement.</p>
+        <button class="more" data-open aria-label="Read more about NeuroChain">Read more <span>→</span></button>
+        <span class="icons">
+          <a class="icon github" href="https://github.com/danielkim136/neurochain" aria-label="NeuroChain on GitHub"></a>
+        </span>
+      </div>
+      <!-- Everything below shows only in the pop-up. -->
+      <template>
         <p class="skills">Python · SystemVerilog · ngspice · Verilator · Yosys/nextpnr (ECP5)</p>
-        <p>A modelled implant sensing chain that decodes finger velocity within 5% of a conventional design at 0.48 µW/channel, if the amplifier is quiet enough. The power saving ranges from ~40× down to ~1× as the amplifier gets worse.</p>
-        <button class="more" data-open>Read more <span>→</span></button>
-      </div>
-      <!-- POP-UP CONTENT: everything inside the template block below shows in the pop-up -->
-      <template>
-        <ul>
-          <li>Modelled a full implant sensing chain (electrode → amplifier → ADC → features → decoder) under one power model; the best design uses <strong>0.48 µW/channel</strong> and decodes finger velocity within 5% of a 19.6 µW conventional chain (~40× less power with the assumed amplifier, ~1× with the worst one tested). All results are simulated; nothing has run on hardware yet.</li>
-          <li>Swept amplifier current, ADC resolution, sample rate and feature type on public Neuralink, Nason and NoMAD recordings to map decode accuracy against µW, arriving at a 250 nA amplifier, 8-bit ADC at 2 kS/s and spiking-band power (amplifier = 93% of power).</li>
-          <li>Modelled how stimulation artifacts spread and saturate the front end, and built a fixed-point template canceller that keeps 86% of samples (vs 60% for blanking) and holds decoding at R² 0.707 (vs 0.718 without stimulation).</li>
-          <li>Simulated 39 weeks of electrode degradation; a running z-score stabiliser recovers decoding from R² 0.587 to 0.627 for 0.00034 µW/channel.</li>
-          <li>Implemented the feature path in SystemVerilog, verified bit-exact against the Python reference over 348M samples (0 mismatches); synthesises for a Lattice ECP5 in 489 LUTs for 96 channels.</li>
-        </ul>
+        <p>I modelled every stage of an implant's sensing chain, from electrode to decoder, to find the lowest-power design that still decodes movement well.</p>
+        <h4>The result</h4>
+        <p>The best design uses <strong>0.48 µW per channel</strong> and decodes finger velocity within 5% of a conventional 19.6 µW design. That is about 40 times less power with the amplifier I assumed, and almost no saving with the worst one I tested. The amplifier uses 93% of the power, so its quality decides the outcome.</p>
+        <h4>Stimulation and aging</h4>
+        <p>Stimulation pulses swamp the recording. Subtracting a template of the artifact kept 86% of samples, compared with 60% for discarding the affected ones. Decoding accuracy (R²) was 0.707, close to 0.718 without stimulation.</p>
+        <p>Over 39 simulated weeks of electrode aging, continuously rescaling the features raised accuracy from 0.587 to 0.627.</p>
+        <h4>Digital hardware</h4>
+        <p>I implemented the feature path in SystemVerilog. It matched the Python reference on all 348 million samples and fits 96 channels in 489 FPGA lookup tables.</p>
+        <h4>What it doesn't show yet</h4>
+        <p>The decoding uses public neural recordings, but the chain itself is simulated. Nothing has run on hardware.</p>
       </template>
     </article>
 
-    <article class="project" id="referee">
-      <button class="thumb" data-open aria-label="Open Referee">
-        <img src="images/referee.png" alt="">
-      </button>
+    <article class="project" id="referee" data-image="images/referee.png" data-caption="Simulated recorder trace after a stimulation pulse, and the parts that add up to it.">
+      <div class="title-row">
+        <h3><button data-open>Referee <span class="tag">(paused)</span></button></h3>
+      </div>
       <div class="info">
-        <div class="title-row">
-          <h3>Referee <span class="tag">(paused)</span></h3>
-          <span class="icons">
-            <a class="icon github" href="https://github.com/danielkim136/referee" aria-label="GitHub"></a>
-          </span>
-        </div>
+        <p>A test instrument design for measuring how long neural recorders lose signal after stimulation.</p>
+        <button class="more" data-open aria-label="Read more about Referee">Read more <span>→</span></button>
+        <span class="icons">
+          <a class="icon github" href="https://github.com/danielkim136/referee" aria-label="Referee on GitHub"></a>
+        </span>
+      </div>
+      <!-- Everything below shows only in the pop-up. -->
+      <template>
         <p class="skills">Low-noise analog design · Signal processing · Python</p>
-        <p>A design for a bench instrument that measures how long a neural recorder is blind after stimulation, and why. The software works in simulation. No hardware was built.</p>
-        <button class="more" data-open>Read more <span>→</span></button>
-      </div>
-      <template>
-        <ul>
-          <li>After a stimulation pulse, a slow recovery can come from charge left on the electrode, the recorder's filter or an overloaded amplifier. Each needs a different fix.</li>
-          <li>Referee measures the same pin with an independent probe, predicts what a healthy recorder would have shown, and splits the remaining error between its causes in microvolts.</li>
-          <li>In simulation, the software recovered a planted 276 ms amplifier fault as <strong>277 ms</strong> (275 to 280 from pulse to pulse) and attributed under 5 ms of error to a healthy recorder.</li>
-          <li>It returns no verdict when the evidence is weak, such as a poor fit, a clipped input or too few pulses, and rejects recordings with missing samples.</li>
-          <li>Probe design targets: 2 µV rms noise over 10 kHz, 10 pF added capacitance, 10 pA input current and a ±1.25 V range. Nothing was built or measured.</li>
-          <li>Paused in January 2027, because the problem is narrow and no engineer had confirmed needing the tool.</li>
-        </ul>
+        <p>After a stimulation pulse, a neural recorder can lose its signal for hundreds of milliseconds. The cause can be charge left on the electrode, the recorder's filter or an overloaded amplifier, and each needs a different fix.</p>
+        <h4>How it works</h4>
+        <p>Referee measures the same electrode with a separate probe and predicts what a healthy recorder would have shown. It then splits the remaining error between the causes, in microvolts.</p>
+        <h4>The result</h4>
+        <p>In simulation, it measured a 276 ms amplifier fault as <strong>277 ms</strong>, and attributed under 5 ms to a healthy recorder. It gives no verdict when the evidence is weak.</p>
+        <h4>Why I paused it</h4>
+        <p>The problem is narrow, and no engineer had confirmed needing the tool. The software has only run on simulated recordings, and I built no hardware.</p>
       </template>
     </article>
 
-    <article class="project" id="auditory-model">
-      <button class="thumb" data-open aria-label="Open Computational Auditory Model">
-        <img src="images/cochleathumbnail.png" alt="Computational Auditory Model">
-      </button>
+    <article class="project" id="auditory-model" data-image="images/cochleathumbnail.png">
+      <div class="title-row">
+        <h3><button data-open>Computational Auditory Model</button></h3>
+      </div>
       <div class="info">
-        <div class="title-row">
-          <h3>Computational Auditory Model</h3>
-          <span class="icons">
-            <a class="icon github" href="https://github.com/danielkim136" aria-label="GitHub"></a>
-          </span>
-        </div>
+        <p>A model of the inner ear that finds the pitch of speech, even when the lowest frequency is missing.</p>
+        <button class="more" data-open aria-label="Read more about Computational Auditory Model">Read more <span>→</span></button>
+        <span class="icons">
+          <a class="icon github" href="https://github.com/danielkim136" aria-label="Computational Auditory Model on GitHub"></a>
+        </span>
+      </div>
+      <!-- Everything below shows only in the pop-up. -->
+      <template>
         <p class="skills">MATLAB · DSP · Auditory modelling</p>
-        <p>A 512-channel auditory-periphery model that decodes speech pitch from its simulated neural response, including the missing fundamental in telephone speech.</p>
-        <button class="more" data-open>Read more <span>→</span></button>
-      </div>
-      <template>
-        <ul>
-          <li>Built a 512-channel cascaded pole-zero filter bank in MATLAB modelling the basilar membrane's tonotopy, mapping resonator–notch sections onto a logarithmic place–frequency map (35 Hz–7.5 kHz), with spatial differentiation to sharpen each channel's tuning.</li>
-          <li>Modelled inner-hair-cell transduction (half-wave rectification + 30 Hz low-pass) to extract per-channel envelopes, the same envelope stage used by cochlear-implant strategies such as CIS.</li>
-          <li>Decoded speech pitch across the tonotopic channels with a harmonic product spectrum, tracking f_0 (110–145 Hz) every 20 ms against a time-domain ground truth.</li>
-          <li>Reproduced the missing-fundamental effect on telephone-band speech, raising pitch-tracking accuracy from 1/44 to <strong>21/44 frames</strong>.</li>
-          <li>Validated the model with synthetic tones of known pitch and traced a systematic ~10% pitch overestimate to where the cascade places its zeros.</li>
-        </ul>
+        <p>I modelled how the inner ear separates sound by frequency, then used its simulated neural response to recover the pitch of speech.</p>
+        <h4>The model</h4>
+        <p>A bank of 512 filters covers 35 Hz to 7.5 kHz, each standing in for one place along the cochlea. A hair-cell stage then extracts each channel's envelope, a step also used in cochlear-implant processing.</p>
+        <h4>The result</h4>
+        <p>Telephone speech removes the lowest frequency of a voice, yet we still hear its pitch. The model reproduced this effect, with correct pitch estimates rising from 1 to <strong>21 of 44 frames</strong>.</p>
+        <h4>What it gets wrong</h4>
+        <p>It overestimates pitch by about 10%. Testing with tones of known pitch traced this to where the filters place their zeros.</p>
       </template>
     </article>
 
-    <article class="project" id="drone">
-      <button class="thumb" data-open aria-label="Open Quadcopter Built from Scratch">
-        <img src="images/drone.jpg" alt="">
-      </button>
-      <div class="info">
-        <div class="title-row">
-          <h3>Quadcopter</h3>
-          <span class="icons">
-            <!-- <a class="icon github" href="https://github.com/danielkim136" aria-label="GitHub"></a>
-            <a class="icon x" href="https://x.com/dvnyy" aria-label="X"></a> -->
-          </span>
-        </div>
-        <p class="skills">Betaflight · Soldering & bring-up · Fusion 360 CAD</p>
-        <p>Fun project building a quadcopter from scratch</p>
-        <button class="more" data-open>Read more <span>→</span></button>
+    <article class="project" id="drone" data-image="images/drone.jpg">
+      <div class="title-row">
+        <h3><button data-open>Quadcopter</button></h3>
       </div>
+      <div class="info">
+        <p>A 5-inch FPV drone, designed, soldered and tuned from scratch.</p>
+        <button class="more" data-open aria-label="Read more about Quadcopter">Read more <span>→</span></button>
+      </div>
+      <!-- Everything below shows only in the pop-up. -->
       <template>
-        <ul>
-          <li>Built a 5" FPV quadcopter end to end: frame design, parts selection, soldering and firmware bring-up.</li>
-          <li>Modelled the frame and component layout in Fusion 360 before buying any parts.</li>
-          <li>Specified the stack around a GEPRC TAKER G4 35A AIO (STM32G473 flight controller, ICM-42688-P IMU, 4-in-1 ESC), plus motors, props, receiver and battery.</li>
-          <li>Hand-soldered the motors, power lead and receiver to the AIO and performed a current-limited first power-up.</li>
-          <li>Configured Betaflight and flashed Bluejay ESC firmware for RPM telemetry, then tuned the quad and flew it.</li>
-        </ul>
+        <p class="skills">Betaflight · Soldering &amp; bring-up · Fusion 360 CAD</p>
+        <p>I built this drone to take one machine from CAD to flight. I modelled the frame and layout in Fusion 360 before buying any parts.</p>
+        <h4>The build</h4>
+        <p>I soldered the motors, power lead and receiver to a GEPRC TAKER G4 board, which combines the flight controller and motor drivers. The first power-up was current-limited to protect the electronics from a wiring fault.</p>
+        <h4>Getting it flying</h4>
+        <p>I configured Betaflight and flashed Bluejay firmware so the motors report their speed, then tuned the drone and flew it.</p>
       </template>
     </article>
 
-    <article class="project" id="stm32-logger">
-      <button class="thumb" data-open aria-label="Open STM32 Environment Logger">
-        <img src="images/stm.jpeg" alt="STM32 Environment Logger">
-      </button>
+    <article class="project" id="stm32-logger" data-image="images/stm.jpeg">
+      <div class="title-row">
+        <h3><button data-open>STM32 Environment Logger</button></h3>
+      </div>
       <div class="info">
-        <div class="title-row">
-          <h3>STM32 Environment Logger</h3>
-          <span class="icons">
-            <!-- <a class="icon github" href="https://github.com/danielkim136" aria-label="GitHub"></a>
-            <a class="icon x" href="https://x.com/dvnyy" aria-label="X"></a> -->
-          </span>
-        </div>
+        <p>A temperature and humidity logger in 1.7 KB of bare-metal C.</p>
+        <button class="more" data-open aria-label="Read more about STM32 Environment Logger">Read more <span>→</span></button>
+      </div>
+      <!-- Everything below shows only in the pop-up. -->
+      <template>
         <p class="skills">C · ARM Cortex-M4 (bare metal) · I²C / UART · Make · OpenOCD</p>
-        <p>Bare-metal C firmware for the STM32L476 that logs an SHT31 sensor every 2 s in a 1.7 KB image, with no HAL.</p>
-        <button class="more" data-open>Read more <span>→</span></button>
-      </div>
-      <template>
-        <ul>
-          <li>Wrote bare-metal C firmware for the STM32L476 that reads an SHT31 temperature/humidity sensor every 2 s and streams readings to a host logger, in a <strong>1.7 KB</strong> image with no HAL, CubeMX or vendor startup code.</li>
-          <li>Wrote the startup code, vector table, linker script and all peripheral drivers (I²C, USART, TIM2) from the reference manual, deriving every timing constant from the 4 MHz clock.</li>
-          <li>Added a CRC-8 check on every reading and I²C bus recovery so logging resumes automatically after the sensor is unplugged and reconnected.</li>
-          <li>Used an interrupt-driven design where the timer ISR only sets a flag and sampling runs in the main loop, so sample spacing is set by the hardware timer.</li>
-          <li>Printed readings in fixed point instead of floats, keeping the image at 1.7 KB vs 21.6 KB for a single float printf.</li>
-          <li>Set up host-side unit tests against the datasheet CRC vector, CI that builds and tests on every push, and a Python logger that writes the stream to CSV.</li>
-        </ul>
+        <p>I wrote firmware for an STM32L476 that reads a temperature and humidity sensor every 2 seconds and streams the readings to a computer. It uses no vendor libraries or startup code.</p>
+        <h4>From the reference manual</h4>
+        <p>I wrote the startup code, linker script and peripheral drivers from the manual. A hardware timer sets the sample spacing.</p>
+        <h4>Handling faults</h4>
+        <p>Every reading is checked for corruption, and logging resumes by itself after the sensor is unplugged and reconnected.</p>
+        <h4>Keeping it small</h4>
+        <p>The whole image is <strong>1.7 KB</strong>. Printing readings as floating-point numbers would have taken it to 21.6 KB, so I used fixed point.</p>
       </template>
     </article>
 
@@ -501,25 +471,21 @@
     <!-- ===================== CRYPTO ===================== -->
     <h2>Crypto</h2>
 
-    <article class="project" id="big-deal">
-      <button class="thumb" data-open aria-label="Open Big Deal">
-        <img src="images/bigdeal-logo.jpeg" alt="Big Deal">
-      </button>
-      <div class="info">
-        <div class="title-row">
-          <h3>Big Deal</h3>
-          <span class="icons">
-            <a class="icon x" href="https://x.com/dvnyy/status/1731327979899462091" aria-label="X"></a>
-          </span>
-        </div>
-        <p>Exclusive community using proprietary tools to trade crypto markets</p>
-        <button class="more" data-open>Read more <span>→</span></button>
+    <article class="project" id="big-deal" data-image="images/bigdeal-logo.jpeg">
+      <div class="title-row">
+        <h3><button data-open>Big Deal</button></h3>
       </div>
+      <div class="info">
+        <p>A private community trading crypto markets with its own tools.</p>
+        <button class="more" data-open aria-label="Read more about Big Deal">Read more <span>→</span></button>
+        <span class="icons">
+          <a class="icon x" href="https://x.com/dvnyy/status/1731327979899462091" aria-label="Big Deal on X"></a>
+        </span>
+      </div>
+      <!-- Everything below shows only in the pop-up. -->
       <template>
-        <ul>
-          <li>9 figures in total profits from trading various trends such as NFTs, DeFi protocols, farming airdrops, perps and other profitable opportunities</li>
-          <li>My passion in high school</li>
-        </ul>
+        <p>Big Deal was my passion in high school. We traded NFTs, DeFi protocols, airdrops and perpetual futures using proprietary tools.</p>
+        <p>Total profits reached nine figures.</p>
       </template>
     </article>
 
@@ -547,23 +513,31 @@
     newTabLinks(document);
 
     function openProject(card) {
-      const img = card.querySelector('.thumb img');
       const titleRow = card.querySelector('.title-row').cloneNode(true);
-      titleRow.querySelector('h3').id = 'modal-title';
+      const heading = titleRow.querySelector('h3');
+      heading.id = 'modal-title';
+      heading.replaceChildren(...heading.querySelector('button').childNodes);
+      const icons = card.querySelector('.icons');
+      if (icons) titleRow.append(icons.cloneNode(true));
 
       const body = document.createElement('div');
       body.className = 'modal-body';
-      body.append(titleRow);
-      const skills = card.querySelector('.skills');
-      if (skills) body.append(skills.cloneNode(true));
-      body.append(card.querySelector('template').content.cloneNode(true));
+      body.append(titleRow, card.querySelector('template').content.cloneNode(true));
 
+      // Project images load only when the pop-up opens.
       sheet.replaceChildren();
-      if (img) {
-        const hero = img.cloneNode();
+      if (card.dataset.image) {
+        const hero = document.createElement('img');
         hero.className = 'modal-hero';
-        hero.alt = '';
+        hero.src = card.dataset.image;
+        hero.alt = card.dataset.caption || '';
         sheet.append(hero);
+      }
+      if (card.dataset.caption) {
+        const caption = document.createElement('p');
+        caption.className = 'modal-caption';
+        caption.textContent = card.dataset.caption;
+        sheet.append(caption);
       }
       sheet.append(body);
       newTabLinks(sheet);
@@ -587,11 +561,10 @@
     }
 
     document.querySelectorAll('.project').forEach(card => {
-      // Projects without a <template> get no "Read more" and no pop-up.
+      // Projects without a <template> get no pop-up, so their buttons are removed.
       if (!card.querySelector('template')) {
-        card.querySelectorAll('[data-open]').forEach(el =>
-          el.classList.contains('thumb') ? el.removeAttribute('data-open') : el.remove());
-        card.querySelector('.thumb').style.cursor = 'default';
+        card.querySelector('h3').replaceChildren(...card.querySelector('h3 button').childNodes);
+        card.querySelectorAll('[data-open]').forEach(el => el.remove());
         return;
       }
       card.querySelectorAll('[data-open]').forEach(el =>

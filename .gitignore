@@ -5,3 +5,6 @@ __pycache__/
 *.heic
 *.HEIC
 images/IMG_0568.png
+
+# Private documents kept in this folder
+*.pdf
